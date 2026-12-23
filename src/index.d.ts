@@ -3,6 +3,25 @@ export interface Options {
   protocol?: string,
   host?: string,
   apiVersion?: string,
+  redactPii?: boolean,
+  piiRules?: PiiRules,
+}
+
+export interface PiiRule {
+  type: string,
+  pattern: RegExp | string,
+  keep?: (match: string) => boolean,
+}
+
+export interface PiiRules {
+  extra?: PiiRule[],
+  override?: PiiRule[],
+  disable?: string[],
+}
+
+export interface DetectOptions {
+  redactPii?: boolean,
+  piiRules?: PiiRules,
 }
 
 export interface DetectionResult {
@@ -34,9 +53,9 @@ export interface Client {
 export default class DetectLanguage {
   client: Client;
   constructor (apiKey: string, options?: Options);
-  detect(text: string): Promise<DetectionResult[]>
-  detectBatch(texts: string[]): Promise<DetectionResult[][]>;
-  detectCode(text: string): Promise<string | null>;
+  detect(text: string, options?: DetectOptions): Promise<DetectionResult[]>
+  detectBatch(texts: string[], options?: DetectOptions): Promise<DetectionResult[][]>;
+  detectCode(text: string, options?: DetectOptions): Promise<string | null>;
   languages(): Promise<Language[]>;
   accountStatus(): Promise<AccountStatus>;
 }
