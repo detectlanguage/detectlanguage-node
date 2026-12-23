@@ -1,0 +1,289 @@
+[
+  {
+    "id": "email",
+    "text": "Contact support@example.org for billing questions.",
+    "spans": [
+      {
+        "type": "email",
+        "start": 8,
+        "end": 27,
+        "text": "support@example.org"
+      }
+    ],
+    "redacted_text": "Contact [email:1] for billing questions.",
+    "restore": {
+      "[email:1]": "support@example.org"
+    }
+  },
+  {
+    "id": "phone_lt",
+    "text": "Skambinkite +370 612 34567 darbo dienomis.",
+    "spans": [
+      {
+        "type": "phone",
+        "start": 12,
+        "end": 26,
+        "text": "+370 612 34567"
+      }
+    ],
+    "redacted_text": "Skambinkite [phone:1] darbo dienomis.",
+    "restore": {
+      "[phone:1]": "+370 612 34567"
+    }
+  },
+  {
+    "id": "phone_de",
+    "text": "Rufen Sie uns unter +49 30 12345678 an.",
+    "spans": [
+      {
+        "type": "phone",
+        "start": 20,
+        "end": 35,
+        "text": "+49 30 12345678"
+      }
+    ],
+    "redacted_text": "Rufen Sie uns unter [phone:1] an.",
+    "restore": {
+      "[phone:1]": "+49 30 12345678"
+    }
+  },
+  {
+    "id": "iban_spaced",
+    "text": "Pervedimas į IBAN DE89 3704 0044 0532 0130 00.",
+    "spans": [
+      {
+        "type": "iban",
+        "start": 19,
+        "end": 46,
+        "text": "DE89 3704 0044 0532 0130 00"
+      }
+    ],
+    "redacted_text": "Pervedimas į IBAN [iban:1].",
+    "restore": {
+      "[iban:1]": "DE89 3704 0044 0532 0130 00"
+    }
+  },
+  {
+    "id": "iban_lower",
+    "text": "Mokėkite į sąskaitą de89370400440532013000.",
+    "spans": [
+      {
+        "type": "iban",
+        "start": 24,
+        "end": 46,
+        "text": "de89370400440532013000"
+      }
+    ],
+    "redacted_text": "Mokėkite į sąskaitą [iban:1].",
+    "restore": {
+      "[iban:1]": "de89370400440532013000"
+    }
+  },
+  {
+    "id": "iban_invalid",
+    "text": "IBAN LT12 3456 7890 1234 5678 is not valid.",
+    "spans": [],
+    "redacted_text": "IBAN LT12 3456 7890 1234 5678 is not valid.",
+    "restore": {}
+  },
+  {
+    "id": "credit_card",
+    "text": "Mokėjimas kortele 4111 1111 1111 1111.",
+    "spans": [
+      {
+        "type": "credit_card",
+        "start": 19,
+        "end": 38,
+        "text": "4111 1111 1111 1111"
+      }
+    ],
+    "redacted_text": "Mokėjimas kortele [credit_card:1].",
+    "restore": {
+      "[credit_card:1]": "4111 1111 1111 1111"
+    }
+  },
+  {
+    "id": "lt_personal_code",
+    "text": "Kliento kodas 39001010000 nurodykite sąskaitoje.",
+    "spans": [
+      {
+        "type": "national_id",
+        "start": 14,
+        "end": 25,
+        "text": "39001010000"
+      }
+    ],
+    "redacted_text": "Kliento kodas [national_id:1] nurodykite sąskaitoje.",
+    "restore": {
+      "[national_id:1]": "39001010000"
+    }
+  },
+  {
+    "id": "fi_personal_code",
+    "text": "Henkilötunnus 131052-308T merkitään lomakkeeseen.",
+    "spans": [
+      {
+        "type": "national_id",
+        "start": 15,
+        "end": 26,
+        "text": "131052-308T"
+      }
+    ],
+    "redacted_text": "Henkilötunnus [national_id:1] merkitään lomakkeeseen.",
+    "restore": {
+      "[national_id:1]": "131052-308T"
+    }
+  },
+  {
+    "id": "es_dni",
+    "text": "El DNI 12345678Z figura en el contrato.",
+    "spans": [
+      {
+        "type": "national_id",
+        "start": 7,
+        "end": 16,
+        "text": "12345678Z"
+      }
+    ],
+    "redacted_text": "El DNI [national_id:1] figura en el contrato.",
+    "restore": {
+      "[national_id:1]": "12345678Z"
+    }
+  },
+  {
+    "id": "it_codice_fiscale",
+    "text": "Codice fiscale RSSMRA85T10A562S del cliente.",
+    "spans": [
+      {
+        "type": "national_id",
+        "start": 15,
+        "end": 31,
+        "text": "RSSMRA85T10A562S"
+      }
+    ],
+    "redacted_text": "Codice fiscale [national_id:1] del cliente.",
+    "restore": {
+      "[national_id:1]": "RSSMRA85T10A562S"
+    }
+  },
+  {
+    "id": "pl_pesel",
+    "text": "Numer PESEL 02070803628 jest wymagany.",
+    "spans": [
+      {
+        "type": "national_id",
+        "start": 12,
+        "end": 23,
+        "text": "02070803628"
+      }
+    ],
+    "redacted_text": "Numer PESEL [national_id:1] jest wymagany.",
+    "restore": {
+      "[national_id:1]": "02070803628"
+    }
+  },
+  {
+    "id": "eu_vat",
+    "text": "VAT number LT123456789 is printed on the invoice.",
+    "spans": [
+      {
+        "type": "vat",
+        "start": 11,
+        "end": 22,
+        "text": "LT123456789"
+      }
+    ],
+    "redacted_text": "VAT number [vat:1] is printed on the invoice.",
+    "restore": {
+      "[vat:1]": "LT123456789"
+    }
+  },
+  {
+    "id": "invalid_national_id",
+    "text": "Code 39001010001 is not a valid personal code.",
+    "spans": [],
+    "redacted_text": "Code 39001010001 is not a valid personal code.",
+    "restore": {}
+  },
+  {
+    "id": "date_false_positive",
+    "text": "Susitikimas 2026-12-21 ir užsakymas 20261221 be PII.",
+    "spans": [],
+    "redacted_text": "Susitikimas 2026-12-21 ir užsakymas 20261221 be PII.",
+    "restore": {}
+  },
+  {
+    "id": "order_number",
+    "text": "Your order ORD-20261221-8842 ships Monday.",
+    "spans": [],
+    "redacted_text": "Your order ORD-20261221-8842 ships Monday.",
+    "restore": {}
+  },
+  {
+    "id": "names_only",
+    "text": "John Smith and Ona Petraitis discussed the renewal.",
+    "spans": [],
+    "redacted_text": "John Smith and Ona Petraitis discussed the renewal.",
+    "restore": {}
+  },
+  {
+    "id": "obfuscated_email",
+    "text": "Rašykite man john dot doe at gmail dot com.",
+    "spans": [],
+    "redacted_text": "Rašykite man john dot doe at gmail dot com.",
+    "restore": {}
+  },
+  {
+    "id": "mixed_ticket",
+    "text": "Email help@acme.com, phone +370 600 11223, IBAN DE89 3704 0044 0532 0130 00.",
+    "spans": [
+      {
+        "type": "email",
+        "start": 6,
+        "end": 19,
+        "text": "help@acme.com"
+      },
+      {
+        "type": "iban",
+        "start": 48,
+        "end": 75,
+        "text": "DE89 3704 0044 0532 0130 00"
+      },
+      {
+        "type": "phone",
+        "start": 27,
+        "end": 41,
+        "text": "+370 600 11223"
+      }
+    ],
+    "redacted_text": "Email [email:1], phone [phone:1], IBAN [iban:1].",
+    "restore": {
+      "[email:1]": "help@acme.com",
+      "[iban:1]": "DE89 3704 0044 0532 0130 00",
+      "[phone:1]": "+370 600 11223"
+    }
+  },
+  {
+    "id": "two_emails",
+    "text": "Write a@example.com or b@example.com.",
+    "spans": [
+      {
+        "type": "email",
+        "start": 6,
+        "end": 19,
+        "text": "a@example.com"
+      },
+      {
+        "type": "email",
+        "start": 23,
+        "end": 36,
+        "text": "b@example.com"
+      }
+    ],
+    "redacted_text": "Write [email:1] or [email:2].",
+    "restore": {
+      "[email:1]": "a@example.com",
+      "[email:2]": "b@example.com"
+    }
+  }
+]

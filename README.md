@@ -29,6 +29,32 @@ var detectlanguage = new DetectLanguage('YOUR API KEY');
 
 ## Usage
 
+### Client-side PII redaction
+
+Optional. Off by default. When enabled, the client replaces structured identifiers
+(email, phone, IBAN, credit card, EU VAT number, EU national personal ID) with
+placeholders before the request. Names and addresses are not detected.
+
+```javascript
+var detectlanguage = new DetectLanguage('YOUR API KEY', { redactPii: true });
+detectlanguage.detect("Email help@acme.com about the invoice");
+```
+
+Callers can add, override, or disable rules:
+
+```javascript
+detectlanguage.detect(text, {
+  redactPii: true,
+  piiRules: {
+    extra: [{ type: 'order_id', pattern: /\bORD-\d{8}-\d+\b/g }],
+    override: [{ type: 'email', pattern: /help@acme\.com/g }],
+    disable: ['phone'],
+  },
+});
+```
+
+This is a draft POC. Structured identifiers only. The restore map stays in the client.
+
 ### Language Detection
 
 Takes a text string and returns a list of detections.
